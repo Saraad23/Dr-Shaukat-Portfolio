@@ -1,0 +1,23 @@
+# dependencies (reinstalled with npm install)
+/node_modules
+
+# Next.js build output and cache
+/.next/
+/out/
+/build
+
+# environment files and secrets
+.env
+.env*.local
+*.pem
+
+# logs
+npm-debug.log*
+
+# deployment and editor folders
+.vercel
+.vs/
+.vscode/
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts

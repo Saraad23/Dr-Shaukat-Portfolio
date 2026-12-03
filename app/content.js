@@ -1,9 +1,13 @@
-// All page content and links live here, so text can be edited without touching the layout.
+// English page content (served at /). The Urdu page (/ur) reads content.ur.js, which has the same shape:
+// change a fact in one file and make the same change in the other.
 // Lists are small arrays; the comment above each one gives the column order.
 // Photos are [file in /public, description for screen readers]; set one to null to hide it.
 // Icon names refer to the set in components/Icon.js.
 
+const booking = 'Assalam-o-Alaikum Dr. Shaukat Hussain, I would like to book a consultation.';
+
 export const site = {
+  home: '/',
   name: 'Dr. Shaukat Hussain',
   title: 'Consultant Physician (Homeo)',
   initials: 'SH',
@@ -13,10 +17,39 @@ export const site = {
   city: 'Lahore',
   address: ['22 Ali Block, Awan Town', 'Multan Road, Lahore, Pakistan'],
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=22+Ali+Block%2C+Awan+Town%2C+Multan+Road%2C+Lahore%2C+Pakistan',
-  whatsapp: 'https://wa.me/923004219345',
+  whatsapp: `https://wa.me/923004219345?text=${encodeURIComponent(booking)}`, // opens WhatsApp with the booking message typed
   phone: '0300 4219345',
   phoneHref: 'tel:+923004219345',
+  mapEmbed: 'https://maps.google.com/maps?q=22+Ali+Block,+Awan+Town,+Multan+Road,+Lahore,+Pakistan&z=15&output=embed',
   disclaimer: 'Information on this site is educational and does not replace individual medical advice.',
+};
+
+// Buttons, menus and other interface labels; {network} is replaced with the social network's name.
+export const ui = {
+  switchTo: { label: 'اردو', lang: 'ur', href: '/ur', title: 'اردو میں پڑھیں' },
+  skip: 'Skip to content',
+  whatsapp: 'WhatsApp',
+  messageWhatsApp: 'Message on WhatsApp',
+  chatWhatsApp: 'Chat on WhatsApp',
+  call: 'Call',
+  callNow: 'Call now',
+  viewJourney: 'View the journey',
+  openMenu: 'Open menu',
+  closeMenu: 'Close menu',
+  menu: 'Menu',
+  mainNav: 'Main',
+  sectionsNav: 'Sections',
+  footerNav: 'Footer',
+  clinic: 'Clinic',
+  phone: 'Phone',
+  getDirections: 'Get directions',
+  mapTitle: 'Map showing Care Well Clinic, Lahore',
+  follow: 'Follow Care Well',
+  onSocial: 'Care Well on {network}',
+  explore: 'Explore',
+  visit: 'Visit',
+  contact: 'Contact',
+  comma: ', ',
 };
 
 // [network, link, icon]
@@ -35,25 +68,26 @@ export const hero = {
   kicker: 'Dr. Shaukat Hussain · Consultant Physician (Homeo)',
   title: 'A research-minded journey',
   accent: 'from science to healthcare',
-  lead: 'A professional path shaped by scientific experience, academic teaching, international exposure, health education and practical clinical work.',
+  lead: 'A multidisciplinary professional background spanning international scientific business, research-sector support, academic teaching, healthcare education and homeopathic clinical practice.',
   tags: ['Chronic case consultation', 'Health education', 'Research and clinical learning'],
   // [label, text, icon] for the card overlapping the bottom of the portrait
   badge: ['Qualifications', 'PGD (TCM) · BHMS · DHMS · FTJ', 'graduation-cap'],
 };
 
+// phrases in the moving strip under the hero
+export const marquee = ['Chronic case consultation', 'Health education', 'Research and clinical learning', 'Homeopathy', 'Herbal, Unani & traditional medicine', 'Patient education', 'Care Well Clinic · Lahore'];
+
 export const about = {
-  label: 'Profile',
   title: 'About Dr. Shaukat Hussain',
   photo: ['/images/consultation.jpg', 'Dr. Shaukat Hussain in consultation with a patient'],
-  lead: 'Dr. Shaukat Hussain is a healthcare professional with a multidisciplinary background across scientific and research-related business, laboratory and diagnostic sectors, academic teaching, Herbal and Unani Medicine, Homeopathic education and clinical practice.',
+  lead: 'Dr. Shaukat Hussain has a multidisciplinary professional background spanning international scientific business, research-sector support, academic teaching, healthcare education and homeopathic clinical practice.',
   text: [
-    'His earlier work put him in contact with universities, laboratories, research organizations and scientists. That environment built a lasting interest in scientific inquiry and real-world health challenges.',
-    'He later moved into healthcare, starting with Herbal and Unani Medicine and progressing to formal education and clinical learning in Homeopathy.',
+    'His professional journey reflects sustained interest in scientific inquiry, responsible clinical observation and the wider role of health education.',
+    'Current work focuses on chronic case consultation, patient education, structured clinical observation and international professional collaboration through the wider Care Well mission.',
   ],
 };
 
 export const why = {
-  label: 'Motivation',
   title: 'Why healthcare? Why this field?',
   text: [
     'The decision to enter natural, traditional and complementary healthcare grew gradually from scientific curiosity, research experience, historical study and practical observation.',
@@ -63,22 +97,20 @@ export const why = {
 };
 
 export const journey = {
-  label: 'Journey',
   title: 'Professional journey',
   steps: [
-    'Scientific and research-related business experience in laboratory, diagnostic and research supplies.',
-    'Worked with universities, laboratories, research organizations, scientists and technical professionals.',
-    'Exposure to human diagnostics, food and nutrition, veterinary and livestock research, agriculture, dairy, poultry, fisheries, wildlife research and animal nutrition.',
-    'International professional and cultural exposure across Europe, Asia and the Middle East.',
-    'Formal education in Herbal and Unani Medicine, then Homeopathy.',
-    'Two years teaching Physiology and Medicine at a Homeopathic Medical College.',
-    'Clinical practice focused on chronic case consultation and patient education.',
-    'Development of Care Well as a healthcare, education and community platform.',
+    'International import, supply and distribution work began from 1998, with Standard Equipment Company established in 2000.',
+    'Scientific and research-related business experience in laboratory equipment, research materials and scientific consumables.',
+    'Worked with universities, laboratories, research organizations, scientists, PhD scholars and technical professionals.',
+    'Experience across agricultural, animal, poultry, dairy, wildlife, food and health sciences.',
+    'International professional communication and supplier coordination with organisations across Europe and Asia.',
+    'Formal education in Herbal and Unani Medicine, followed by Homeopathic education and two years teaching Physiology and Medicine at a Homeopathic Medical College.',
+    'Clinical practice focused on chronic case consultation, follow-up and patient education.',
+    'Development of Care Well as a healthcare, education, community, welfare and sustainable-initiative platform.',
   ],
 };
 
 export const education = {
-  label: 'Education',
   title: 'Education & teaching',
   // [qualification, institution, year]
   degrees: [
@@ -94,7 +126,6 @@ export const education = {
 };
 
 export const travel = {
-  label: 'Global',
   title: 'International exposure',
   // [country, details, year]
   visits: [
@@ -106,12 +137,20 @@ export const travel = {
   also: ['France', 'Belgium', 'Thailand', 'Hong Kong', 'United Arab Emirates', 'Saudi Arabia'],
 };
 
+// [number, label] for the count-up strip under About; the numbers are worked out from the facts above
+// so they stay in step (the years count up automatically each January). Confirm them with the client.
+export const stats = [
+  [new Date().getFullYear() - 1998, 'Years of professional work, since 1998'],
+  [education.degrees.length, 'Qualifications'],
+  [travel.visits.length + travel.also.length, 'Countries & regions'],
+  [2, 'Years teaching Physiology & Medicine'],
+];
+
 export const focus = {
-  label: 'Practice',
   title: 'Clinical practice & areas of focus',
   lead: 'Areas of professional consultation, clinical experience and health education.',
-  areas: ['Chronic case consultation', 'Digestive and gastrointestinal health', 'Anorectal health', 'ENT and allergy-related concerns', 'Metabolic and lifestyle-related health', 'Patient education and health awareness'],
-  note: 'This portfolio separates professional experience and clinical approach from documented patient outcomes. Case studies and testimonials are shared only with patient consent and privacy protection.',
+  areas: ['Chronic case consultation', 'Digestive and gastrointestinal health', 'ENT, allergy and sinus concerns', 'Metabolic and lifestyle-related health', 'Renal, urinary and stone-related awareness', 'Respiratory, musculoskeletal and skin concerns'],
+  note: 'This portfolio separates professional experience and clinical approach from documented patient outcomes. Case studies and testimonials are shared only with patient consent and privacy protection. Complementary care does not replace standard diagnosis, urgent assessment, evidence-based treatment or specialist referral.',
 };
 
 export const approach = {
@@ -120,25 +159,23 @@ export const approach = {
 };
 
 export const research = {
-  label: 'Research',
   title: 'Research & continuous learning',
-  lead: 'Health and healing examined from several perspectives, with intellectual openness, methodological discipline and critical appraisal. Observation, tradition, hypothesis and evidence are kept distinct.',
+  lead: 'Health and healing examined through cross-disciplinary, comparative and evidence-aware perspectives. Traditional knowledge, clinical observation, research hypotheses and scientifically supported evidence are kept distinct.',
   // [topic, description]
   topics: [
     ['Homeopathy', 'Individualized approaches and the principle of similarity.'],
-    ['Herbal, Unani & traditional medicine', 'Traditional therapeutic principles and their contemporary interpretation.'],
-    ['Traditional Chinese Medicine', 'Balance, Yin–Yang, Qi and related therapeutic frameworks.'],
+    ['Herbal, Unani & traditional medicine', 'Traditional therapeutic principles, medicinal plants and contemporary interpretation.'],
+    ['Traditional Chinese Medicine', 'Postgraduate study, including acupuncture-related learning; TCM herbal prescribing is not represented as a current practice area.'],
     ['Prophetic Medicine ﷺ', 'Health practices and foods reported in Islamic sources, distinguishing source, interpretation and modern application.'],
     ['Hijama / Cupping', 'Traditional practice and contemporary clinical applications.'],
     ['Apitherapy', 'Honey and other bee-derived products in therapeutic and wellness contexts.'],
     ['Nutrition, lifestyle & natural products', 'Their relationship with health and chronic conditions.'],
-    ['Clinical observation', 'Structured learning from cases, investigations, follow-up and documented outcomes.'],
+    ['Clinical observation', 'Structured learning from anonymised histories, relevant investigations, follow-up and documented outcomes.'],
   ],
-  note: 'Each interest is examined within its own conceptual framework and is not assumed equivalent to the others. Research interests are not clinical evidence or professional qualification.',
+  note: 'Each interest is examined within its own conceptual framework and is not assumed equivalent to another. Research interests are not clinical evidence or professional qualification. Observed outcomes are not presented as independently established or guaranteed.',
 };
 
 export const knowledge = {
-  label: 'Knowledge',
   title: 'Health education & knowledge centre',
   // [topic, icon]
   topics: [
@@ -154,38 +191,34 @@ export const knowledge = {
 };
 
 export const recognition = {
-  label: 'Recognition',
   title: 'Professional recognition',
   award: { title: 'First Prize', text: 'Beaks & Wings Birds Show, Islamabad, 2008.' },
   text: 'Appreciation from government, research, livestock, nutrition and professional institutions. A certificate gallery will be added after document verification.',
 };
 
 export const careWell = {
-  label: 'Platform',
   title: 'Care Well',
   photo: ['/images/care-well-clinic.jpg', 'Dr. Shaukat Hussain at Care Well Homeopathic Clinic'],
-  lead: 'The master platform bringing together healthcare, education, wellness, community and welfare, research-oriented learning, products and responsible commercial activity, serving Pakistan and international audiences.',
+  lead: 'The umbrella platform for healthcare, education, knowledge-sharing, community and welfare initiatives, wellness, research-oriented learning and responsible commercial activities. Care Well Clinic is one part of this wider mission.',
   // [pillar, description, icon]
   pillars: [
-    ['Care Well Clinic', 'Clinical and healthcare services.', 'stethoscope'],
-    ['Education & Knowledge', 'Health education and learning.', 'book-open'],
-    ['Community & Welfare', 'Community and welfare initiatives.', 'hand-heart'],
-    ['Wellness & Future Projects', 'Wellness initiatives in development.', 'sprout'],
+    ['Care Well Clinic', 'Chronic case consultation, follow-up and patient education.', 'stethoscope'],
+    ['Education & Knowledge', 'Health education, articles, videos and learning resources.', 'book-open'],
+    ['Community & Welfare', 'Service-oriented and humanitarian activities.', 'hand-heart'],
+    ['Wellness & Future Projects', 'Responsible wellness initiatives in development.', 'sprout'],
     ['Products & Online Store', 'Care Well-branded products and future e-commerce.', 'shopping-bag'],
-    ['Business & Commercial', 'Responsible activities that fund the wider Care Well mission.', 'briefcase'],
+    ['Business & Commercial', 'Responsible activities intended to support the wider Care Well mission sustainably.', 'briefcase'],
   ],
   url: '', // TODO: Care Well main website; the button below the pillars appears once this is set
   cta: 'Visit the Care Well website',
 };
 
 export const consultation = {
-  label: 'Consultation',
   title: 'International consultation',
-  text: 'An online consultation pathway will support patients and communities in Pakistan and, progressively, international audiences, in English and Urdu, with more languages to follow.',
+  text: 'An international collaboration and online consultation pathway is intended to support professional knowledge exchange and patients in Pakistan and, progressively, international audiences, in English and Urdu, with more languages to follow.',
 };
 
 export const contact = {
-  label: 'Get in touch',
   title: 'Contact',
   focus: 'Professional focus: chronic case consultation.',
 };

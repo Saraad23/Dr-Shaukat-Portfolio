@@ -48,11 +48,12 @@ const leaves = [[40, 132, -32], [40, 114, -148], [40, 96, -30], [40, 78, -150], 
 export function Sprig(props) {
   return (
     <svg viewBox="0 0 80 160" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" aria-hidden="true" {...props}>
-      <path d="M40 158C38 120 42 70 40 18" />
+      {/* pathLength="1" lets CSS draw each stroke in (.draw) without measuring it */}
+      <path d="M40 158C38 120 42 70 40 18" pathLength="1" />
       {leaves.map(([x, y, angle, scale = 1]) => (
         <g key={y} transform={`translate(${x} ${y}) rotate(${angle}) scale(${scale})`}>
-          <path d="M0 0C7-7 22-8 30 0C22 8 7 7 0 0Z" />
-          <path d="M2 0H25" />
+          <path d="M0 0C7-7 22-8 30 0C22 8 7 7 0 0Z" pathLength="1" />
+          <path d="M2 0H25" pathLength="1" />
         </g>
       ))}
     </svg>
